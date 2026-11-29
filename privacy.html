@@ -61,7 +61,7 @@
     <section class="page-body">
       <div class="container">
         <article class="prose">
-          <p class="effective-date">Effective date: 17 November 2026</p>
+          <p class="effective-date">Effective date: 29 November 2026</p>
 
           <p>SleepStop is a two-part application: a <strong>phone app</strong> (Android) that
             mutes whatever audio is playing when you fall asleep, and a companion
@@ -119,7 +119,8 @@
               Bluetooth (BLE)</strong> connection relayed by your watch's companion app on the phone
               (currently Garmin Connect Mobile): a "fell asleep" event, and an hourly connection
               check that carries no personal data (only a number confirming which of the phone's messages
-              arrived), so the phone can warn you if that connection stops
+              arrived, and a fixed number saying which features this version of the watch app
+              supports), so the phone can warn you if that connection stops
               working. The trace itself stays on the watch (beta testers' builds are the one
               exception - see below).</li>
             <li>The phone stores your <strong>settings</strong> and a <strong>history of mute
@@ -130,7 +131,7 @@
               data powers the History and Stats screens and never leaves the phone.</li>
             <li>The phone sends a little information <strong>back to the watch</strong> over that
               same local Bluetooth link: that you tapped "I was awake" on a stop, that a stop
-              silenced nothing, and the sleep hours you've set - so the watch can
+              silenced nothing, the sleep hours you've set and whether SleepStop should watch only during them - so the watch can
               correct itself and know when to expect you to sleep. These are signals and
               settings, never recordings: no audio, no notification content, and nothing about
               what you were listening to.</li>
