@@ -61,12 +61,12 @@
     <section class="page-body">
       <div class="container">
         <article class="prose">
-          <p class="effective-date">Effective date: 29 November 2026</p>
+          <p class="effective-date">Effective date: 7 December 2026</p>
 
           <p>SleepStop is a two-part application: a <strong>phone app</strong> (Android) that
             mutes whatever audio is playing when you fall asleep, and a companion
-            <strong>smartwatch app</strong> (currently Garmin) that measures your heart rate and
-            movement, from which SleepStop works out when you have fallen asleep and tells the
+            <strong>smartwatch app</strong> (for Garmin watches, and for Wear OS watches such as Galaxy Watch
+            and Pixel Watch) that measures your heart rate and movement, from which SleepStop works out when you have fallen asleep and tells the
             phone to mute. This policy explains what the apps access, why,
             and where that information goes. In short: <strong>SleepStop keeps everything on
             your own devices. It has no server, collects no analytics, shows no ads, and never
@@ -76,7 +76,7 @@
             "you" refers to the person using it.</p>
 
           <h2>What information the apps access, and why</h2>
-          <p class="prose-label"><strong>On the watch (smartwatch app, currently Garmin):</strong></p>
+          <p class="prose-label"><strong>On a Garmin watch (Connect IQ app):</strong></p>
           <ul>
             <li><strong>Heart rate and resting heart rate</strong> - read to detect the drop
               and stability in heart rate that accompany falling asleep, and to calibrate the
@@ -86,6 +86,17 @@
             <li><strong>Stress and respiration rate</strong> - read only as reference signals
               recorded alongside the trace; they help us understand a night, and are not used
               to sell or profile you.</li>
+          </ul>
+          <p class="prose-label"><strong>On a Wear OS watch (SleepStop watch app from Google Play):</strong></p>
+          <ul>
+            <li><strong>Heart rate</strong> - read in the background through the watch's Health
+              Services, for the same purpose as on Garmin: to detect when you have fallen asleep and
+              to calibrate that to your own body. This needs the watch's body-sensor / heart-rate
+              permission, including access "all the time", because falling asleep happens with the
+              screen off.</li>
+            <li><strong>Daily steps</strong> - read through Health Services (the physical-activity
+              permission) to tell "lying still" apart from "moving/awake".</li>
+            <li>Nothing else: no stress, respiration, location or other health data.</li>
           </ul>
           <p class="prose-label"><strong>On the phone (Android app):</strong></p>
           <ul>
@@ -123,6 +134,14 @@
               supports), so the phone can warn you if that connection stops
               working. The trace itself stays on the watch (beta testers' builds are the one
               exception - see below).</li>
+            <li>A <strong>Wear OS watch</strong> works the same way: heart rate and steps are
+              processed on the watch, and only what detection needs is kept, in the watch app's own
+              storage. It sends the phone a "fell asleep" event (when it happened and roughly how long
+              before it was detected) and a status report (when the last measurements arrived, whether a
+              permission is missing, which of the phone's messages arrived) - <strong>never heart-rate
+              values</strong>. These messages travel through <strong>Google Play services</strong>
+              (Wear OS's own connection between your watch and phone: directly over Bluetooth, or through
+              Google's network when the two are not connected directly).</li>
             <li>The phone stores your <strong>settings</strong> and a <strong>history of mute
               events</strong> <strong>locally</strong> on the phone (Android app storage). When
               Notification access is granted, that history includes the app name,
@@ -142,7 +161,7 @@
             contains no analytics, tracking, or third-party advertising SDKs, beyond Google Play's
             own billing system described below.</p>
 
-          <h2>Relationship to Garmin</h2>
+          <h2>Relationship to Garmin, Google and Samsung</h2>
           <p>SleepStop's watch app runs on the Garmin Connect IQ platform and communicates with
             the phone through the <strong>Garmin Connect Mobile</strong> app. Any data that your
             Garmin watch or Garmin Connect syncs to Garmin's own cloud (for example your
@@ -150,6 +169,12 @@
             <strong>Garmin's own privacy policy</strong>, not this one. SleepStop only
             <strong>receives</strong> Bluetooth messages through the Connect IQ SDK; it does not
             access your Garmin account or Garmin's cloud services.</p>
+          <p>On Wear OS, SleepStop's watch app reads heart rate and steps through the watch's own
+            Health Services and talks to the phone through <strong>Google Play services</strong>. Any data
+            that your watch or its own apps (for example Samsung Health or the Fitbit / Google health apps)
+            sync to Samsung's or Google's cloud is collected and governed by <strong>their own privacy
+            policies</strong>, not this one. SleepStop does not access your Samsung or Google account or
+            their health clouds, and does not read or write Health Connect.</p>
 
           <h2>Payments (Google Play Billing)</h2>
           <p>The smartwatch-detection tier is a paid subscription or a one-time purchase, bought and managed entirely
@@ -186,8 +211,12 @@
               updated, the watch receiver is started again on its own, so that night is not
               silently lost until you next open the app. Otherwise it does nothing.</li>
             <li><strong>Vibrate</strong> - for optional feedback.</li>
+            <li><strong>On a Wear OS watch:</strong> body sensors / heart rate (including "all the
+              time", for the night), physical activity (steps), and run at startup (so detection
+              resumes by itself after the watch restarts or the app is updated). Nothing else.</li>
             <li><strong>Internet</strong> - required by the Garmin Connect IQ SDK to relay the
-              watch's Bluetooth message through the Garmin Connect Mobile app, and present as a
+              watch's Bluetooth message through the Garmin Connect Mobile app (Wear OS messages go
+              through Google Play services), and present as a
               standard Android/React Native toolchain default. <strong>SleepStop itself makes no
               network calls and has no server to send data to.</strong></li>
           </ul>
@@ -249,8 +278,9 @@
         </nav>
       </div>
       <p class="footer-fine">
-        Independent app, not affiliated with Garmin. Garmin and Connect IQ are
-        trademarks of Garmin Ltd.
+        Independent app, not affiliated with Garmin, Google or Samsung. Garmin and Connect IQ are
+        trademarks of Garmin Ltd. Wear OS, Pixel Watch and Google Play are trademarks of Google LLC.
+        Galaxy Watch is a trademark of Samsung Electronics Co., Ltd.
       </p>
       <p class="footer-copy">© 2026 SleepStop</p>
     </div>
