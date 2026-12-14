@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SleepStop - never lose your place in an audiobook again</title>
-  <meta name="description" content="SleepStop stops whatever's playing when you fall asleep - with a Garmin watch, or with your phone alone - so you wake up right where you left off." />
-  <meta name="theme-color" content="#0a0d1a" />
+  <title>SleepStop - stops your audio when you really fall asleep</title>
+  <meta name="description" content="No timer to set, nothing to switch on: SleepStop knows when you fall asleep and stops your audiobook, podcast or music. Get it on Google Play. Works with a Garmin watch; Galaxy Watch and Pixel Watch are coming soon." />
+  <meta name="theme-color" content="#0b0d22" />
 
   <!-- Social / link preview (Open Graph + Twitter). -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SleepStop" />
   <meta property="og:url" content="https://sleepstop.site/" />
-  <meta property="og:title" content="SleepStop - never lose your place in an audiobook again" />
-  <meta property="og:description" content="SleepStop detects when you fall asleep - with a Garmin watch, or just your phone - and stops whatever's playing, so you wake up right where you left off." />
+  <meta property="og:title" content="SleepStop - stops your audio when you really fall asleep" />
+  <meta property="og:description" content="No timer to set, nothing to switch on: SleepStop knows when you fall asleep and stops your audio. On Google Play, with a Garmin watch or just your phone." />
   <meta property="og:image" content="https://sleepstop.site/assets/og-cover.png" />
-  <meta property="og:image:width" content="2400" />
-  <meta property="og:image:height" content="1260" />
-  <meta property="og:image:alt" content="SleepStop - a sleepy owl wearing headphones on a night-sky gradient." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SleepStop - You drift off. SleepStop stops the story. A sleepy owl in headphones on a branch under a night sky." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SleepStop - never lose your place in an audiobook again" />
-  <meta name="twitter:description" content="SleepStop detects when you fall asleep and stops your audio - with a Garmin watch, or just your phone." />
+  <meta name="twitter:title" content="SleepStop - stops your audio when you really fall asleep" />
+  <meta name="twitter:description" content="No timer to set. SleepStop knows when you fall asleep and stops your audio." />
   <meta name="twitter:image" content="https://sleepstop.site/assets/og-cover.png" />
 
   <link rel="icon" type="image/png" href="assets/favicon-owl.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <!-- Cormorant Garamond is self-hosted (@font-face at the top of styles.css, files in
+  <link rel="preload" href="assets/fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Nunito + Cormorant Garamond are self-hosted (@font-face at the top of styles.css, files in
        assets/fonts/). It came from Google Fonts until 2026-09-04, which sent every visitor's IP
        and User-Agent to Google on a page that promises nothing leaves your device. Do not
        reintroduce a fonts.googleapis.com link here; see the note in styles.css. -->
@@ -55,16 +57,21 @@
   <main id="main">
     <!-- ==================== Hero ==================== -->
     <section class="hero">
-      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-stars" aria-hidden="true">
+        <span class="spark hide-sm" style="left:6%;top:12%;--sz:16px"></span>
+        <span class="spark lav hide-sm" style="left:13%;top:36%;--sz:10px;--del:-1.2s"></span>
+        <span class="spark" style="left:93%;top:9%;--sz:20px;--del:-2.4s"></span>
+        <span class="spark lav hide-sm" style="left:87%;top:31%;--sz:11px;--del:-0.6s"></span>
+        <span class="spark hide-sm" style="left:3%;top:63%;--sz:12px;--del:-3s"></span>
+        <span class="spark lav" style="left:95%;top:56%;--sz:13px;--del:-1.8s"></span>
+        <span class="shooting"></span>
+      </div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <h1>Never lose your place in an audiobook again.</h1>
+          <h1>You drift off. <span class="hl">SleepStop</span> stops the story.</h1>
           <p class="hero-sub">
-            Falling asleep to something? SleepStop quietly stops it - music,
-            audiobook, a podcast, whatever you left playing. With a Garmin watch,
-            SleepStop detects when you really fall asleep and adapts to
-            you; with just your phone, it goes by stillness or a simple timer. Either way,
-            you wake up right where you left off.
+            No timer to set, nothing to switch on. <strong>SleepStop knows when you fall asleep</strong>
+            and stops your audiobook, podcast or music for you, so you wake up right where you left off.
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.sleepstop.ws">Get it on Google Play</a>
@@ -72,15 +79,14 @@
           </div>
         </div>
 
-        <!-- Product film (silent, captions are in the picture, 49.5 s loop). Starts muted when the hero is
-             in view, pauses when it scrolls away; the button is the WCAG 2.2.2 pause control. Under
-             prefers-reduced-motion it does not start by itself. JS picks the 1280 px file on small screens
-             and only then starts loading; without JS the visitor sees the poster. -->
+        <!-- Product film (animated, silent, ~13 s loop). Starts muted when the hero is in view, pauses when it
+             scrolls away; the button is the WCAG 2.2.2 pause control. Under prefers-reduced-motion it does not
+             start by itself. JS sets the source and only then starts loading; without JS the visitor sees the poster. -->
         <figure class="hero-film">
           <div class="film-frame">
-            <video id="hero-film" muted loop playsinline preload="none" width="1920" height="1080"
+            <video id="hero-film" muted loop playsinline preload="none" width="1280" height="720"
                    poster="assets/sleepstop-film-poster.jpg"
-                   aria-label="Silent product film with captions: you fall asleep to an audiobook that keeps playing. SleepStop stops it, with a Smartwatch or with the phone alone. The History screen shows when you fell asleep and where the audio stopped, and Stats show when you usually fall asleep and which app gets you there fastest.">
+                   aria-label="Short animated film, no sound: a woman falls asleep in bed with headphones in, her phone beside her and a sleepy owl in headphones on a branch. A golden shooting star carries the sound off - audiobook, music, podcast - and SleepStop stops it. In the morning the phone offers to carry on where she left off.">
               Your browser can't play this video.
             </video>
             <button class="film-toggle" id="film-toggle" type="button" data-state="paused" aria-label="Play video">
@@ -90,8 +96,9 @@
             <div class="film-progress" aria-hidden="true"><span></span></div>
           </div>
         </figure>
+        <p class="hero-note">With a Garmin watch SleepStop detects when you really fall asleep and adapts to you. On the phone alone, press START and pick &ldquo;When I drift off&rdquo; or a timer.</p>
         <div class="status-pill hero-pill">
-          On Google Play &amp; the Garmin Connect IQ Store
+          On Google Play &middot; Garmin Connect IQ Store &middot; Wear OS coming soon
         </div>
         <noscript><style>.film-toggle, .film-progress { display: none; }</style></noscript>
       </div>
@@ -102,17 +109,23 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">What it is</p>
-          <h2>A quiet helper for anyone who falls asleep listening.</h2>
-          <p>Set it up once and forget it - SleepStop watches for sleep and pauses your audio so nothing plays on into the night.</p>
+          <h2>A quiet helper for anyone who <span class="hl">falls asleep listening</span>.</h2>
+          <p>Set it up once and forget it. SleepStop knows when you've fallen asleep and stops your audio, so nothing plays on into the night.</p>
+        </div>
+        <div class="orbs" aria-hidden="true">
+          <img src="assets/orb-book.webp" alt="" width="72" height="72" loading="lazy" />
+          <img src="assets/orb-head.webp" alt="" width="72" height="72" loading="lazy" />
+          <img src="assets/orb-mic.webp" alt="" width="72" height="72" loading="lazy" />
+          <img src="assets/orb-music.webp" alt="" width="72" height="72" loading="lazy" />
         </div>
         <ul class="check-list">
-          <li><span><strong>Detects when you're out</strong> - with a Garmin watch, SleepStop detects when you really fall asleep and adapts to you; with just your phone, it can go by stillness on its own, or you can just set a timer.</span></li>
-          <li><span><strong>Mutes any audio</strong> - Music, videos, podcasts, audiobooks.</span></li>
-          <li><span><strong>Winds the sound back</strong> - switch it on and it picks up from before you drifted off, stepping into the previous chapter if that is where you were.</span></li>
-          <li><span><strong>Runs in the background</strong> - arm once, no nightly launch.</span></li>
+          <li><span><strong>Knows when you fall asleep</strong> - with a Garmin watch, SleepStop detects when you really fall asleep and adapts to you: no timer to set. On the phone alone it goes by stillness, or a plain timer if you prefer.</span></li>
+          <li><span><strong>Stops any audio</strong> - music, videos, podcasts, audiobooks, in whichever app you use.</span></li>
+          <li><span><strong>Winds the sound back</strong> - with a watch, it picks up from the last part you heard, stepping into the previous chapter if that is where you were.</span></li>
+          <li><span><strong>Runs in the background</strong> - arm it once, no nightly launch.</span></li>
           <li><span><strong>Shows your pattern</strong> - after a few nights, Stats tells you when you usually fall asleep and what you fall asleep to.</span></li>
-          <li><span><strong>Private by design</strong> - no account, no ads, no cloud. Everything stays on your own devices.</span></li>
-          <li><span><strong>Optional automatic sleep detection</strong> - pause on sleep without pressing start.</span></li>
+          <li><span><strong>Private by design</strong> - no account, no ads, no tracking. Everything stays on your own devices.</span></li>
+          <li><span><strong>More watches coming</strong> - Garmin works today. Galaxy Watch and Pixel Watch (Wear OS 3 or newer) are coming soon.</span></li>
         </ul>
       </div>
     </section>
@@ -122,23 +135,26 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How it works</p>
-          <h2>Three steps, then it's automatic.</h2>
+          <h2>Three steps, then it's <span class="hl">automatic</span>.</h2>
         </div>
         <div class="steps">
           <div class="step">
+            <span class="spark" aria-hidden="true"></span>
             <div class="step-num">1</div>
             <h3>Choose how it detects sleep</h3>
             <p>Wearing a Garmin watch? SleepStop detects when you really fall asleep and adapts to you, in the background. Just your phone? SleepStop can go by stillness on its own - or skip the guessing and set a plain timer instead.</p>
           </div>
           <div class="step">
+            <span class="spark lav" aria-hidden="true" style="--del:-1.5s"></span>
             <div class="step-num">2</div>
             <h3>It works out you're asleep</h3>
             <p>Watch or phone, it waits until it's actually confident - not just a quiet moment - so it won't stop your audiobook because you paused to think. Went with a timer instead? It just counts down.</p>
           </div>
           <div class="step">
+            <span class="spark" aria-hidden="true" style="--del:-3s"></span>
             <div class="step-num">3</div>
             <h3>Your audio stops</h3>
-            <p>Your phone pauses whatever's playing - and can wind the sound back to before you drifted off, so you wake up right where you left off. Each stop lands in History, and after a few nights Stats shows the pattern.</p>
+            <p>Your phone stops whatever's playing. With a watch it can also wind the sound back to the last part you heard, so you wake up right where you left off. Each stop lands in History, and after a few nights Stats shows the pattern.</p>
           </div>
         </div>
       </div>
@@ -154,13 +170,13 @@
             <div class="phone-pair">
               <div class="phone-pair-item">
                 <div class="phone-frame">
-                  <img src="assets/phone-home.jpg" alt="SleepStop Home screen in Smartwatch mode: the sleepy owl logo, a dial counting down to morning, the watch app shown as Connected, and the Automatic sleep detection and Rewind to when I fell asleep toggles" />
+                  <img src="assets/phone-home.jpg" alt="SleepStop Home screen in Smartwatch mode: the sleepy owl logo, a dial counting down to morning, the watch app shown as Connected, the Automatic sleep detection and Rewind to when I fell asleep toggles, and the line Always on, no need to start" />
                 </div>
                 <p class="pair-label">With a Smartwatch</p>
               </div>
               <div class="phone-pair-item">
                 <div class="phone-frame">
-                  <img src="assets/phone-home-phone.jpg" alt="SleepStop Home screen in phone-only mode: the sleepy owl logo, a choice between stopping when you drift off or after a set time, a ruler for how many minutes you lie still, and a START button" />
+                  <img src="assets/phone-home-phone.jpg" alt="SleepStop Home screen in phone-only mode: the sleepy owl logo, a choice between When I drift off and After a set time, a ruler for how many minutes you lie still, and a START button" />
                 </div>
                 <p class="pair-label">Just your phone</p>
               </div>
@@ -180,7 +196,7 @@
         <div class="feature-row">
           <div class="feature-media">
             <div class="phone-frame">
-              <img src="assets/phone-history.jpg" alt="SleepStop History: last night's stop outlined in gold - when you fell asleep, the audiobook and chapter, and the time the audio stopped - above a list of earlier nights." />
+              <img src="assets/phone-history.jpg" alt="SleepStop History: last night's stop outlined in gold - when you fell asleep, the audiobook and chapter, and the time the audio stopped - above a list of earlier nights" />
             </div>
             <p class="feature-caption">History - every night it stopped your audio</p>
           </div>
@@ -195,7 +211,7 @@
         <div class="feature-row">
           <div class="feature-media">
             <div class="phone-frame">
-              <img src="assets/phone-stats.jpg" alt="SleepStop Stats screen: the minutes it takes you to drift off to audiobooks, podcasts, music and video, and which apps you fall asleep to - for example Audible, Spotify and YouTube" />
+              <img src="assets/phone-stats.jpg" alt="SleepStop Stats screen: how many minutes it takes you to drift off to audiobooks, podcasts, music and video, and which apps you fall asleep to, for example Audible, Spotify and YouTube" />
             </div>
             <p class="feature-caption">Stats - what puts you to sleep fastest</p>
           </div>
@@ -219,12 +235,12 @@
             <p class="feature-caption">Settings - pick your source, set your hours</p>
           </div>
           <div class="feature-text">
-            <p class="eyebrow">Tuned to your body</p>
+            <p class="eyebrow">Tuned to you</p>
             <h3>"Asleep" means asleep for you.</h3>
             <p>Choose a Smartwatch or just your phone right here, and tell SleepStop
               the hours you actually sleep. Picking a watch brand opens its own setup steps
               on the spot, and a "missed a night?" checklist is one tap away too - the same
-              shape as every other row on the screen. With a watch, detection adapts to
+              shape as every other row on the screen. With a watch, SleepStop adapts to
               you rather than using a one-size-fits-all number - it keeps
               sharpening itself the more real nights it sees, and telling it your actual
               sleep hours speeds that up.</p>
@@ -239,19 +255,24 @@
         <div class="section-head">
           <p class="eyebrow">From the maker</p>
         </div>
-        <div class="memo-card">
-          <p class="memo-lead">I built SleepStop for one small, nightly annoyance: I fall
-            asleep to audiobooks, and I'd wake up to find the story had played on for
-            hours - with no idea where I'd drifted off.</p>
-          <p>Sleep timers never fit. Some nights I'm out in ten minutes, some nights not
-            at all - a fixed timer either cuts the story short or lets it run all night.
-            So I made SleepStop read my watch instead. When it sees me fall asleep, it
-            quietly tells my phone to pause, and in the morning I'm right where I left
-            off.</p>
-          <p>It's an independent, one-person project, and I'm still refining it night by
-            night. If your nights sound like mine, I'd love for you to try it and tell me
-            how it goes.</p>
-          <p class="memo-sign">- Wojciech</p>
+        <div class="memo-wrap">
+          <figure class="owl-arch">
+            <img src="assets/owl-branch.webp" alt="A sleepy owl in purple headphones on a branch, under a night sky" width="389" height="740" loading="lazy" />
+          </figure>
+          <div class="memo-card">
+            <p class="memo-lead">I built SleepStop for one small, nightly annoyance: I fall
+              asleep to audiobooks, and I'd wake up to find the story had played on for
+              hours - with no idea where I'd drifted off.</p>
+            <p>Sleep timers never fit. Some nights I'm out in ten minutes, some nights not
+              at all - a fixed timer either cuts the story short or lets it run all night.
+              So I made SleepStop work out when I'm really asleep. Now there's no timer to
+              set: it detects the moment itself and quietly stops the audio, and in the
+              morning I'm right where I left off.</p>
+            <p>It's an independent, one-person project, and I'm still refining it night by
+              night. If your nights sound like mine, I'd love for you to try it and tell me
+              how it goes.</p>
+            <p class="memo-sign">- Wojciech</p>
+          </div>
         </div>
       </div>
     </section>
@@ -259,15 +280,19 @@
     <!-- ==================== Final CTA (dawn) ==================== -->
     <section class="cta-final" id="get">
       <div class="container">
-        <h2>Calmer nights, one tap away.</h2>
-        <p>SleepStop is free on Google Play. Got a Garmin watch? Add the free SleepStop
-          watch app from the Connect IQ Store - watch detection comes with a 14-day free
-          trial, then a monthly subscription, or you can buy it once and skip the
-          subscription.</p>
+        <span class="spark" aria-hidden="true" style="left:12%;top:8%;--sz:16px"></span>
+        <span class="spark lav hide-sm" aria-hidden="true" style="left:88%;top:20%;--sz:12px;--del:-2s"></span>
+        <span class="spark hide-sm" aria-hidden="true" style="left:80%;top:78%;--sz:10px;--del:-1s"></span>
+        <h2>Calmer nights, <span class="hl">one tap away</span>.</h2>
+        <p>Get SleepStop on Google Play and use it on the phone alone at no cost.</p>
+        <p>With a Garmin watch, add the SleepStop watch app from the Connect IQ Store.
+          Watch mode starts with a 14-day trial in Google Play, then a monthly subscription,
+          or you can buy it once and skip the subscription.</p>
         <div class="cta-buttons">
           <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.sleepstop.ws">Get it on Google Play</a>
-          <a class="btn btn-secondary" href="https://apps.garmin.com/apps/57247def-3a3c-4caf-bb72-bbf6363b6054">Get the watch app</a>
+          <a class="btn btn-secondary" href="https://apps.garmin.com/apps/57247def-3a3c-4caf-bb72-bbf6363b6054">Get the Garmin watch app</a>
         </div>
+        <p class="cta-note">Galaxy Watch and Pixel Watch (Wear OS 3 or newer): coming soon.</p>
       </div>
     </section>
 
@@ -288,8 +313,9 @@
         </nav>
       </div>
       <p class="footer-fine">
-        Independent app, not affiliated with Garmin. Garmin and Connect IQ are
-        trademarks of Garmin Ltd.
+        Independent app, not affiliated with Garmin, Google or Samsung. Garmin and Connect IQ are
+        trademarks of Garmin Ltd. Wear OS, Pixel Watch and Google Play are trademarks of Google LLC.
+        Galaxy Watch is a trademark of Samsung Electronics Co., Ltd.
       </p>
       <p class="footer-copy">© 2026 SleepStop</p>
     </div>
@@ -304,7 +330,6 @@
       if (!v || !btn) return;
       var bar = v.parentNode.querySelector('.film-progress span');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var narrow = window.matchMedia('(max-width: 700px)').matches;
       var userPaused = false, last = 0;
 
       function label(playing) {
@@ -319,7 +344,7 @@
       v.muted = true;
       v.loop = !reduce;
       v.preload = 'auto';
-      v.src = narrow ? 'assets/sleepstop-film-1280.mp4' : 'assets/sleepstop-film.mp4';
+      v.src = 'assets/sleepstop-film.mp4';
       v.addEventListener('play', function () { label(true); });
       v.addEventListener('pause', function () { label(false); });
       v.addEventListener('timeupdate', function () {

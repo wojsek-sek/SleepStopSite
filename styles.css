@@ -57,26 +57,43 @@
   src: url('assets/fonts/cormorant-garamond-600.woff2') format('woff2');
 }
 
+/* ---- Headings + body face (self-hosted, 2026-12-14 restyle) --------------
+   Nunito is the face of the Play Store pictures and the film (rounded, friendly). One variable
+   woff2 (wght 400-900, Latin + Latin-Ext subset, 44 KB) made from play-assets/source/fonts/Nunito-wght.ttf
+   with fontTools (instancer + subset). SIL OFL 1.1, no Reserved Font Name: licence = assets/fonts/OFL-nunito.txt,
+   do not delete it. Cormorant stays for the wordmark, step numbers and the signature. */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('assets/fonts/nunito-var.woff2') format('woff2');
+}
+
 /* ---- Design tokens ------------------------------------------------------ */
 :root {
-  /* Ink background gradient */
-  --bg:          #0a0d1a;
-  --bg-mid:      #0e1226;
-  --bg-deep:     #131834;
+  /* Night sky: the app palette (play-assets/video-studio/src/brand.tsx) */
+  --bg:          #0b0d22;   /* night */
+  --bg-mid:      #10132f;
+  --bg-deep:     #14163a;   /* navy */
+  --indigo:      #262b66;
 
   /* Surfaces */
-  --card:        #151a30;
-  --card-border: #2a3157;
+  --card:        #161a42;
+  --card-border: #2c3270;
 
-  /* Moon-gold accent */
-  --accent:      #e0c48c;
-  --accent-deep: #c9a55e;
+  /* Moon-gold accent + the warm peach of the blanket in the film */
+  --accent:      #e6c88f;
+  --accent-deep: #cfa862;
   --on-accent:   #17130a;
+  --peach:       #f2a97c;
+  --lavender:    #b9c4ec;
+  --cream:       #f6f1e7;
 
   /* Text */
-  --text-prime:  #e7ecfa;
-  --text-muted:  #8fa3d9;
-  --text-faint:  #6d7ba6;
+  --text-prime:  #f6f1e7;
+  --text-muted:  #b9c4ec;
+  --text-faint:  #8f9bd0;
 
   /* State */
   --success:     #7fd8a4;
@@ -100,7 +117,8 @@
 
   /* Type */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+  --font-head: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
                Arial, sans-serif;
 
   /* Layout */
@@ -126,8 +144,8 @@ body {
   /* Ink gradient + a soft radial glow top-center. */
   background-image:
     radial-gradient(120% 70% at 50% -10%,
-      rgba(224, 196, 140, 0.10) 0%,
-      rgba(224, 196, 140, 0.00) 55%),
+      rgba(185, 196, 236, 0.12) 0%,
+      rgba(185, 196, 236, 0.00) 55%),
     linear-gradient(180deg,
       var(--bg) 0%,
       var(--bg-mid) 45%,
@@ -183,16 +201,19 @@ summary:focus-visible {
 
 /* ---- Typography --------------------------------------------------------- */
 h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.1;
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.12;
   margin: 0 0 var(--space-lg);
   color: var(--text-prime);
 }
 
-h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: 0.8px; line-height: 1.16; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
-h3 { font-size: clamp(1.3rem, 2.5vw, 1.6rem); }
+h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); letter-spacing: -0.01em; line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.005em; }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.45rem); font-weight: 700; }
+
+/* Gold highlight inside a heading (the Play pictures set "SleepStop" / the key phrase in gold). */
+.hl { color: var(--accent); }
 
 p { margin: 0 0 var(--space-lg); }
 
@@ -201,7 +222,7 @@ p { margin: 0 0 var(--space-lg); }
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 800;
   color: var(--accent);
   margin: 0 0 var(--space-lg);
 }
@@ -246,9 +267,9 @@ p { margin: 0 0 var(--space-lg); }
 .btn-primary {
   color: var(--on-accent);
   background-image: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
-  box-shadow: 0 8px 24px rgba(224, 196, 140, 0.18);
+  box-shadow: 0 8px 24px rgba(230, 200, 143, 0.18);
 }
-.btn-primary:hover { box-shadow: 0 10px 30px rgba(224, 196, 140, 0.28); }
+.btn-primary:hover { box-shadow: 0 10px 30px rgba(230, 200, 143, 0.28); }
 
 .btn-secondary {
   color: var(--text-prime);
@@ -265,8 +286,8 @@ p { margin: 0 0 var(--space-lg); }
   top: 0;
   z-index: 50;
   backdrop-filter: blur(10px);
-  background: rgba(10, 13, 26, 0.72);
-  border-bottom: 1px solid rgba(42, 49, 87, 0.6);
+  background: rgba(11, 13, 34, 0.72);
+  border-bottom: 1px solid rgba(44, 50, 112, 0.6);
 }
 .nav-inner {
   max-width: var(--measure);
@@ -306,7 +327,7 @@ p { margin: 0 0 var(--space-lg); }
 .site-footer {
   border-top: 1px solid var(--card-border);
   margin-top: var(--space-4xl);
-  background: rgba(10, 13, 26, 0.5);
+  background: rgba(11, 13, 34, 0.5);
 }
 .footer-inner {
   max-width: var(--measure);
@@ -362,16 +383,16 @@ p { margin: 0 0 var(--space-lg); }
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1.4px 1.4px at 12% 22%, rgba(231, 236, 250, 0.55), transparent),
-    radial-gradient(1.2px 1.2px at 82% 16%, rgba(231, 236, 250, 0.45), transparent),
-    radial-gradient(1.6px 1.6px at 68% 38%, rgba(224, 196, 140, 0.55), transparent),
-    radial-gradient(1.1px 1.1px at 26% 52%, rgba(231, 236, 250, 0.40), transparent),
-    radial-gradient(1.3px 1.3px at 44% 12%, rgba(224, 196, 140, 0.45), transparent),
-    radial-gradient(1.2px 1.2px at 90% 60%, rgba(231, 236, 250, 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 8% 74%, rgba(224, 196, 140, 0.40), transparent),
-    radial-gradient(1.1px 1.1px at 58% 68%, rgba(231, 236, 250, 0.35), transparent),
-    radial-gradient(1.3px 1.3px at 34% 84%, rgba(231, 236, 250, 0.30), transparent),
-    radial-gradient(1.2px 1.2px at 76% 82%, rgba(224, 196, 140, 0.35), transparent);
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(246, 241, 231, 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 82% 16%, rgba(246, 241, 231, 0.45), transparent),
+    radial-gradient(1.6px 1.6px at 68% 38%, rgba(230, 200, 143, 0.55), transparent),
+    radial-gradient(1.1px 1.1px at 26% 52%, rgba(246, 241, 231, 0.40), transparent),
+    radial-gradient(1.3px 1.3px at 44% 12%, rgba(230, 200, 143, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 90% 60%, rgba(246, 241, 231, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 8% 74%, rgba(230, 200, 143, 0.40), transparent),
+    radial-gradient(1.1px 1.1px at 58% 68%, rgba(246, 241, 231, 0.35), transparent),
+    radial-gradient(1.3px 1.3px at 34% 84%, rgba(246, 241, 231, 0.30), transparent),
+    radial-gradient(1.2px 1.2px at 76% 82%, rgba(230, 200, 143, 0.35), transparent);
   background-repeat: no-repeat;
 }
 /* Centered hero: headline, copy and buttons on top, the product film full width below. */
@@ -408,7 +429,7 @@ p { margin: 0 0 var(--space-lg); }
   background: var(--bg);
   box-shadow:
     0 40px 90px rgba(0, 0, 0, 0.55),
-    0 0 140px rgba(224, 196, 140, 0.07);
+    0 0 140px rgba(230, 200, 143, 0.07);
 }
 .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--bg); }
 /* Pause / play: the 2.2.2 control for moving content. 44 px target, gold ring, bottom-right. */
@@ -422,21 +443,21 @@ p { margin: 0 0 var(--space-lg); }
   place-items: center;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(224, 196, 140, 0.5);
-  background: rgba(10, 13, 26, 0.72);
+  border: 1px solid rgba(230, 200, 143, 0.5);
+  background: rgba(11, 13, 34, 0.72);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--accent);
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-.film-toggle:hover { border-color: var(--accent); background: rgba(10, 13, 26, 0.9); }
+.film-toggle:hover { border-color: var(--accent); background: rgba(11, 13, 34, 0.9); }
 .film-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .film-toggle svg { width: 18px; height: 18px; fill: currentColor; }
 .film-toggle[data-state="playing"] .i-play { display: none; }
 .film-toggle[data-state="paused"] .i-pause { display: none; }
 /* Thin gold progress line along the bottom edge. */
-.film-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(231, 236, 250, 0.1); }
+.film-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(246, 241, 231, 0.1); }
 .film-progress span {
   display: block;
   height: 100%;
@@ -455,7 +476,7 @@ p { margin: 0 0 var(--space-lg); }
   padding: 0.5em 1.1em;
   border-radius: var(--radius-pill);
   border: 1px solid var(--card-border);
-  background: rgba(21, 26, 48, 0.6);
+  background: rgba(22, 26, 66, 0.6);
   color: var(--text-muted);
   font-size: 0.86rem;
 }
@@ -476,8 +497,8 @@ p { margin: 0 0 var(--space-lg); }
 
 /* Subtle tinted band to alternate section rhythm (Portal pattern) */
 .section-alt {
-  background: rgba(21, 26, 48, 0.35);
-  border-block: 1px solid rgba(42, 49, 87, 0.4);
+  background: rgba(22, 26, 66, 0.35);
+  border-block: 1px solid rgba(44, 50, 112, 0.4);
 }
 
 /* ---- What it is: checklist ---------------------------------------------- */
@@ -508,7 +529,7 @@ p { margin: 0 0 var(--space-lg); }
   height: 24px;
   margin-top: 2px;
   border-radius: 50%;
-  background: rgba(224, 196, 140, 0.14);
+  background: rgba(230, 200, 143, 0.14);
   color: var(--accent);
   font-size: 0.82rem;
   font-weight: 700;
@@ -562,7 +583,7 @@ p { margin: 0 0 var(--space-lg); }
   border-radius: 30px;
   border: 1px solid var(--card-border);
   background:
-    radial-gradient(90% 55% at 50% 0%, rgba(224, 196, 140, 0.08), transparent 60%),
+    radial-gradient(90% 55% at 50% 0%, rgba(230, 200, 143, 0.08), transparent 60%),
     var(--card);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
   display: flex;
@@ -705,7 +726,7 @@ p { margin: 0 0 var(--space-lg); }
   /* Warm dawn glow rising from the horizon — the morning end of the night. */
   background:
     radial-gradient(65% 85% at 50% 100%,
-      rgba(224, 196, 140, 0.24) 0%,
+      rgba(230, 200, 143, 0.24) 0%,
       rgba(201, 165, 94, 0.11) 34%,
       transparent 68%);
 }
@@ -839,7 +860,7 @@ p { margin: 0 0 var(--space-lg); }
   padding: var(--space-2xl);
   border: 1px dashed var(--card-border);
   border-radius: var(--radius-lg);
-  background: rgba(21, 26, 48, 0.4);
+  background: rgba(22, 26, 66, 0.4);
   color: var(--text-faint);
   text-align: center;
 }
@@ -914,3 +935,237 @@ p { margin: 0 0 var(--space-lg); }
   .footer-inner { padding-inline: var(--space-lg); }
   .footer-top { flex-direction: column; align-items: flex-start; gap: var(--space-lg); }
 }
+
+
+/* ==========================================================================
+   Restyle 2026-12-14: the look of the new film and the Play pictures
+   (navy night, gold sparkles, lavender + peach warmth, the sleepy owl).
+   Everything here is plain CSS; motion is switched off under prefers-reduced-motion
+   by the global rule near the top (animations end in their normal, visible state).
+   ========================================================================== */
+
+/* ---- Sparkles: gold 4-point stars, twinkling ------------------------------ */
+.spark {
+  position: absolute;
+  width: var(--sz, 14px);
+  height: var(--sz, 14px);
+  background: var(--accent);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: twinkle var(--dur, 4.5s) ease-in-out var(--del, 0s) infinite;
+}
+.spark.lav { background: var(--lavender); }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.85; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 0.25; transform: scale(0.65) rotate(12deg); }
+}
+/* A soft golden shooting-star line, like the one in the film: one pass every ~12 s. */
+.shooting {
+  position: absolute;
+  top: 3%;
+  left: -20%;
+  width: 190px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(230, 200, 143, 0.55) 70%, #fff3d0 100%);
+  filter: drop-shadow(0 0 6px rgba(230, 200, 143, 0.8));
+  transform: rotate(14deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: shoot 12s ease-in 2s infinite;
+}
+.shooting::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: #fff3d0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(14deg); }
+  4%   { opacity: 1; }
+  16%  { opacity: 1; }
+  22%  { opacity: 0; transform: translate(120vw, 150px) rotate(14deg); }
+  100% { opacity: 0; transform: translate(120vw, 150px) rotate(14deg); }
+}
+
+/* ---- Hero ------------------------------------------------------------------ */
+.hero {
+  background:
+    radial-gradient(55% 40% at 18% 8%, rgba(185, 196, 236, 0.10), transparent 70%),
+    radial-gradient(50% 40% at 86% 70%, rgba(242, 169, 124, 0.09), transparent 70%);
+}
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); max-width: 26ch; }
+.hero-sub { font-size: 1.12rem; max-width: 62ch; color: var(--lavender); }
+.hero-sub strong { color: var(--cream); font-weight: 800; }
+.hero-note { color: var(--text-faint); font-size: 0.95rem; margin: var(--space-xl) auto 0; max-width: 60ch; text-align: center; position: relative; }
+.film-frame {
+  border-radius: 28px;
+  border: 1px solid rgba(185, 196, 236, 0.22);
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.5),
+    0 0 120px rgba(185, 196, 236, 0.10),
+    0 30px 120px rgba(242, 169, 124, 0.10);
+}
+.film-progress span { background: linear-gradient(90deg, var(--accent), var(--peach)); }
+.status-pill { color: var(--lavender); border-color: rgba(185, 196, 236, 0.28); font-weight: 600; }
+
+/* ---- Buttons: rounder, a touch warmer ------------------------------------- */
+.btn { font-weight: 800; }
+.btn-primary { background-image: linear-gradient(135deg, #f0d9a6 0%, var(--accent) 45%, var(--accent-deep) 100%); }
+.btn-secondary { border-color: rgba(185, 196, 236, 0.35); }
+
+/* ---- Nav ---------------------------------------------------------------- */
+.nav-links a:not(.btn) { font-weight: 700; }
+.site-nav { background: rgba(11, 13, 34, 0.78); }
+
+/* ---- Section bands: navy / indigo instead of flat grey-blue ----------------- */
+.section-alt {
+  background: linear-gradient(180deg, rgba(38, 43, 102, 0.28), rgba(20, 22, 58, 0.45));
+  border-block: 1px solid rgba(185, 196, 236, 0.12);
+}
+.section-head { position: relative; }
+
+/* ---- "What it is": the four audio orbs from the film + check cards --------- */
+.orbs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin: 0 0 var(--space-xl);
+}
+.orbs img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(185, 196, 236, 0.28);
+  animation: bob 6s ease-in-out infinite;
+}
+.orbs img:nth-child(2) { animation-delay: -1.5s; box-shadow: 0 0 26px rgba(242, 169, 124, 0.35); }
+.orbs img:nth-child(3) { animation-delay: -3s; }
+.orbs img:nth-child(4) { animation-delay: -4.5s; box-shadow: 0 0 26px rgba(230, 200, 143, 0.35); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+.check-list li {
+  background: linear-gradient(160deg, rgba(38, 43, 102, 0.55), rgba(22, 26, 66, 0.9));
+  border-color: rgba(185, 196, 236, 0.16);
+}
+.check-list li::before { background: rgba(230, 200, 143, 0.18); }
+
+/* ---- Steps: round gold badge, warmer cards ---------------------------------- */
+.step {
+  background: linear-gradient(170deg, rgba(38, 43, 102, 0.55), rgba(22, 26, 66, 0.95));
+  border-color: rgba(185, 196, 236, 0.16);
+  position: relative;
+}
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--on-accent);
+  background: linear-gradient(135deg, #f6e2b4, var(--accent) 55%, var(--peach));
+  box-shadow: 0 6px 20px rgba(230, 200, 143, 0.28);
+}
+.step .spark { top: 22px; right: 22px; --sz: 12px; }
+
+/* ---- Feature rows: a soft lavender halo behind each phone -------------------- */
+.feature-media { position: relative; }
+.feature-media::before {
+  content: "";
+  position: absolute;
+  inset: 4% 8%;
+  background: radial-gradient(closest-side, rgba(185, 196, 236, 0.16), transparent 75%);
+  z-index: 0;
+  pointer-events: none;
+}
+.feature-row:nth-child(even) .feature-media::before {
+  background: radial-gradient(closest-side, rgba(242, 169, 124, 0.13), transparent 75%);
+}
+.phone-frame { position: relative; z-index: 1; }
+.feature-caption { color: var(--text-faint); }
+
+/* ---- Founder memo with the owl in an arched window ------------------------- */
+.memo-wrap {
+  max-width: 920px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.owl-arch {
+  position: relative;
+  margin: 0;
+  width: 250px;
+  aspect-ratio: 3 / 4;
+  border-radius: 125px 125px 22px 22px;
+  overflow: hidden;
+  border: 2px solid rgba(230, 200, 143, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 80px rgba(185, 196, 236, 0.12);
+}
+.owl-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.memo-wrap .memo-card { margin: 0; }
+.memo-card {
+  background: linear-gradient(170deg, rgba(38, 43, 102, 0.55), rgba(22, 26, 66, 0.95));
+  border-color: rgba(185, 196, 236, 0.16);
+}
+.memo-card p.memo-lead { font-weight: 700; }
+.memo-sign { color: var(--accent); }
+
+/* ---- Final CTA: dawn with peach, sparkles --------------------------------- */
+.cta-final {
+  background:
+    radial-gradient(65% 85% at 50% 100%,
+      rgba(242, 169, 124, 0.28) 0%,
+      rgba(230, 200, 143, 0.12) 36%,
+      transparent 70%);
+}
+.cta-final .container { position: relative; }
+.cta-final p { color: var(--lavender); max-width: 52ch; }
+.cta-final .container > p + p { margin-top: calc(var(--space-sm) * -1); }
+.cta-note { color: var(--text-faint); font-size: 0.9rem; margin: var(--space-xl) auto 0; max-width: 60ch; }
+
+/* ---- Support / FAQ ------------------------------------------------------- */
+.contact-card, .faq details {
+  background: linear-gradient(170deg, rgba(38, 43, 102, 0.5), rgba(22, 26, 66, 0.95));
+  border-color: rgba(185, 196, 236, 0.16);
+}
+.page-header { position: relative; }
+.page-header h1 { margin-bottom: var(--space-md); }
+.page-header p { color: var(--lavender); }
+
+/* ---- Footer --------------------------------------------------------------- */
+.footer-fine { max-width: 78ch; }
+
+@media (max-width: 860px) {
+  .memo-wrap { grid-template-columns: 1fr; justify-items: center; gap: var(--space-xl); }
+  .owl-arch { width: 200px; border-radius: 100px 100px 20px 20px; }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(2rem, 8.4vw, 2.5rem); }
+  .orbs img { width: 48px; height: 48px; }
+  .shooting { width: 130px; }
+  .film-frame { border-radius: 0; border-inline: 0; }
+}
+
+/* Small screens: fewer sparkles so none sits on text. Reduced motion: no shooting star, no bobbing. */
+@media (max-width: 640px) {
+  .spark.hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shooting { display: none; }
+  .orbs img, .spark { animation: none !important; }
+}
+.contact-card .eyebrow { color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; }

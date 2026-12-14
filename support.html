@@ -4,28 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support - SleepStop</title>
-  <meta name="description" content="Help with SleepStop: battery settings, detection tuning, install, and what you need. Contact the developer." />
-  <meta name="theme-color" content="#0a0d1a" />
+  <meta name="description" content="Help with SleepStop: battery settings, install, what you need, what watch mode costs. Contact the developer." />
+  <meta name="theme-color" content="#0b0d22" />
 
   <!-- Social / link preview (Open Graph + Twitter). -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SleepStop" />
   <meta property="og:url" content="https://sleepstop.site/support.html" />
   <meta property="og:title" content="Support - SleepStop" />
-  <meta property="og:description" content="Setup help and answers to the questions testers ask most - battery settings, detection tuning, install." />
+  <meta property="og:description" content="Setup help and answers to the questions people ask most - battery settings, install, watches, price." />
   <meta property="og:image" content="https://sleepstop.site/assets/og-cover.png" />
-  <meta property="og:image:width" content="2400" />
-  <meta property="og:image:height" content="1260" />
-  <meta property="og:image:alt" content="SleepStop - a sleepy owl wearing headphones on a night-sky gradient." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SleepStop - You drift off. SleepStop stops the story. A sleepy owl in headphones on a branch under a night sky." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Support - SleepStop" />
-  <meta name="twitter:description" content="Setup help and answers to the questions testers ask most." />
+  <meta name="twitter:description" content="Setup help and answers to the questions people ask most." />
   <meta name="twitter:image" content="https://sleepstop.site/assets/og-cover.png" />
 
   <link rel="icon" type="image/png" href="assets/favicon-owl.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <!-- Cormorant Garamond is self-hosted (@font-face at the top of styles.css, files in
+  <link rel="preload" href="assets/fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Nunito + Cormorant Garamond are self-hosted (@font-face at the top of styles.css, files in
        assets/fonts/). It came from Google Fonts until 2026-09-04, which sent every visitor's IP
        and User-Agent to Google on a page that promises nothing leaves your device. Do not
        reintroduce a fonts.googleapis.com link here; see the note in styles.css. -->
@@ -54,8 +56,10 @@
 
   <main id="main">
     <header class="page-header container">
+      <span class="spark" aria-hidden="true" style="left:18%;top:46%;--sz:16px"></span>
+      <span class="spark lav hide-sm" aria-hidden="true" style="left:80%;top:30%;--sz:11px;--del:-1.4s"></span>
       <h1>Support</h1>
-      <p>Setup help and answers to the questions testers ask most.</p>
+      <p>Setup help and answers to the questions people ask most. SleepStop knows when you fall asleep - no timer to set - and when something gets in its way, this page gets it working again.</p>
     </header>
 
     <section class="page-body">
@@ -65,8 +69,8 @@
           <div>
             <p class="eyebrow">Contact</p>
             <h2>Get in touch</h2>
-            <p>Found a bug, or did SleepStop stop the sound at the wrong moment? Tell the
-              developer - your feedback is exactly what makes detection better.</p>
+            <p>Found a bug, or something not working as it should? Tell the
+              developer - your feedback is exactly what makes SleepStop better.</p>
           </div>
           <div class="contact-action">
             <a class="btn btn-primary" href="mailto:sleepstop.app@gmail.com?subject=SleepStop%20support">Send an email</a>
@@ -130,8 +134,7 @@
               <p>Detection adapts to you, and it keeps improving as it
                 sees more real nights. The most useful thing you can send is your <strong>real</strong>
                 sleep time versus the <strong>time SleepStop stopped the sound</strong>, shown on
-                the History screen - and, if you use a watch, a photo of the <strong>Night
-                graph</strong> from the watch app's menu. That comparison is what sharpens
+                the History screen, and which watch you use. That comparison is what sharpens
                 detection most.</p>
             </div>
           </details>
@@ -189,15 +192,28 @@
                 <li>Running on the phone alone? Put the phone <strong>on the mattress near
                   you</strong>, not on a nightstand - that's how it can actually feel you go
                   still. (A timer doesn't care where the phone is.)</li>
-                <li>Want sharper detection? Pair a <strong>Garmin watch</strong>. SleepStop
+                <li>Want SleepStop to know when you fall asleep, with no timer to set? Pair a
+                  <strong>Garmin watch</strong>. SleepStop
                   works with <strong>most Garmin models</strong>; it was developed and tested on
                   an <strong>epix Pro (Gen 2)</strong> and a <strong>fenix 7</strong>. If your
                   watch isn't supported, the Connect IQ Store simply won't offer SleepStop for
                   it - so you don't have to check a list.</li>
                 <li>With a watch, you'll also need <strong>Garmin Connect</strong> installed
                   and signed in, with the watch paired.</li>
+                <li><strong>Galaxy Watch</strong> and <strong>Pixel Watch</strong> (Wear OS 3 or
+                  newer) are <strong>coming soon</strong> and not available yet.</li>
                 <li>Watch detection needs a subscription or a one-time purchase; pairing is free.</li>
               </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Does it work with a Galaxy Watch or a Pixel Watch?</summary>
+            <div class="faq-body">
+              <p>Not yet - they are <strong>coming soon</strong>. SleepStop is being prepared for
+                watches running <strong>Wear OS 3 or newer</strong>, such as the Galaxy Watch and the
+                Pixel Watch. Until then, Garmin watches work today, and phone-only mode works with
+                any Android phone.</p>
             </div>
           </details>
 
@@ -271,8 +287,9 @@
         </nav>
       </div>
       <p class="footer-fine">
-        Independent app, not affiliated with Garmin. Garmin and Connect IQ are
-        trademarks of Garmin Ltd.
+        Independent app, not affiliated with Garmin, Google or Samsung. Garmin and Connect IQ are
+        trademarks of Garmin Ltd. Wear OS, Pixel Watch and Google Play are trademarks of Google LLC.
+        Galaxy Watch is a trademark of Samsung Electronics Co., Ltd.
       </p>
       <p class="footer-copy">© 2026 SleepStop</p>
     </div>
