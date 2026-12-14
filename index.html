@@ -79,14 +79,14 @@
           </div>
         </div>
 
-        <!-- Product film (animated, silent, ~13 s loop). Starts muted when the hero is in view, pauses when it
+        <!-- Product film (illustrated, silent, ~32 s loop). Starts muted when the hero is in view, pauses when it
              scrolls away; the button is the WCAG 2.2.2 pause control. Under prefers-reduced-motion it does not
              start by itself. JS sets the source and only then starts loading; without JS the visitor sees the poster. -->
         <figure class="hero-film">
           <div class="film-frame">
             <video id="hero-film" muted loop playsinline preload="none" width="1280" height="720"
                    poster="assets/sleepstop-film-poster.jpg"
-                   aria-label="Short animated film, no sound: a woman falls asleep in bed with headphones in, her phone beside her and a sleepy owl in headphones on a branch. A golden shooting star carries the sound off - audiobook, music, podcast - and SleepStop stops it. In the morning the phone offers to carry on where she left off. Captions: Falling asleep to an audiobook? No timer to set. Nothing to switch on. Once you're asleep, SleepStop stops the audio. Next morning, pick up right where you dozed off.">
+                   aria-label="Short illustrated film, no sound: a woman falls asleep in bed with headphones in, her phone beside her and a sleepy owl in headphones on a branch, then the real SleepStop screens. Captions: You fell asleep. The audiobook didn't. No timer to set. Nothing to switch on. Phone alone, or with a Garmin watch. The watch measures. SleepStop decides. Once you're asleep, SleepStop stops the audio. Next morning, pick up right where you dozed off. See when you really fall asleep, and what gets you there fastest. End card: No timer to set. Nothing to switch on. SleepStop knows when you fall asleep. Works with Garmin watches. Independent app, not affiliated with Garmin.">
               Your browser can't play this video.
             </video>
             <button class="film-toggle" id="film-toggle" type="button" data-state="paused" aria-label="Play video">
