@@ -79,14 +79,14 @@
           </div>
         </div>
 
-        <!-- Product film (illustrated, silent, ~30 s loop). Starts muted when the hero is in view, pauses when it
+        <!-- Product film (silent, 28 s loop). Starts muted when the hero is in view, pauses when it
              scrolls away; the button is the WCAG 2.2.2 pause control. Under prefers-reduced-motion it does not
              start by itself. JS sets the source and only then starts loading; without JS the visitor sees the poster. -->
         <figure class="hero-film">
           <div class="film-frame">
             <video id="hero-film" muted loop playsinline preload="none" width="1280" height="720"
                    poster="assets/sleepstop-film-poster.jpg"
-                   aria-label="Short illustrated film, no sound: a woman falls asleep in bed with headphones in, her phone beside her and a sleepy owl in headphones on a branch, then the real SleepStop screens. Captions: You fell asleep. The audiobook didn't. No timer to set. Nothing to switch on. Phone alone, or with a Garmin, Galaxy Watch or Pixel Watch. The watch measures. SleepStop decides. Once you're asleep, SleepStop stops the audio. Next morning, pick up right where you dozed off. See when you really fall asleep, and what gets you there fastest. End card: No timer to set. Nothing to switch on. SleepStop knows when you fall asleep. Works with Garmin, Galaxy Watch, Pixel Watch and other Wear OS watches. Independent app, not affiliated with Garmin, Samsung or Google.">
+                   aria-label="Short film, no sound, in a warm cream bedroom style: a woman falls asleep in bed with earbuds in, then real SleepStop screens on a phone and a watch, and a sleepy owl under a duvet. A line of sound waves goes flat when she falls asleep. Captions: You fall asleep. The sound stops. With a watch: no timer, nothing to switch on. SleepStop knows when you fall asleep. Next morning, back to the last part you heard. Rewind works with a watch. No watch? Use your phone. Press START and drift off. See what puts you to sleep fastest. End card: Garmin, Galaxy Watch, Pixel Watch, OnePlus, Xiaomi, OPPO. Selected models. Or just your Android phone. Get it on Google Play. No account, no ads, no tracking. Independent app, not affiliated with Garmin, Samsung, Google, OnePlus, Xiaomi or OPPO.">
               Your browser can't play this video.
             </video>
             <button class="film-toggle" id="film-toggle" type="button" data-state="paused" aria-label="Play video">
